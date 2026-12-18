@@ -1,0 +1,1388 @@
+:root {
+  --bg-start: #fbf7ee;
+  --bg-end: #e9dec7;
+  --desk-edge: #dfd1b6;
+  --surface: #fffdf7;
+  --ink: #2b221b;
+  --muted-ink: #655649;
+  --border: #d4c4aa;
+  --ribbon: #8f464e;
+  --ribbon-shade: #692f36;
+  --ribbon-ink: #fffcf5;
+  --vibe-aura: rgba(186, 150, 114, 0.14);
+  --in-oklab: ;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: radial-gradient(
+      circle at 50% 24%,
+      var(--bg-start) 0%,
+      var(--bg-end) 65%,
+      var(--desk-edge) 100%
+    );
+  transition: color 0.25s ease, background 0.45s ease;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.atelier-root {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+/* Tactile museum folio double-hairline frame */
+.atelier-root::before {
+  content: '';
+  position: fixed;
+  inset: 10px;
+  pointer-events: none;
+  border: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
+  border-radius: 14px;
+  z-index: 0;
+}
+
+/* Cold-press 300gsm watercolor paper grain & warm ambient sunlight */
+.paper-grain-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 250, 236, 0.42), transparent 52%),
+    radial-gradient(
+      color-mix(in oklab, var(--ink) 8%, transparent) 0.9px,
+      transparent 0
+    ),
+    radial-gradient(
+      color-mix(in oklab, var(--ink) 5%, transparent) 0.8px,
+      transparent 0
+    );
+  background-size: 100% 100%, 19px 19px, 11px 11px;
+  background-position: 0 0, 0 0, 6px 8px;
+}
+
+/* Topbar */
+.atelier-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 26px 4px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atelier-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-ink);
+}
+
+.topbar-pill,
+.topbar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 86%, transparent);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(28, 18, 10, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+}
+
+.topbar-icon-btn {
+  padding: 6px 9px;
+}
+
+.topbar-pill:hover,
+.topbar-icon-btn:hover {
+  background: var(--surface);
+  border-color: var(--ribbon);
+}
+
+.topbar-pill:active,
+.topbar-icon-btn:active {
+  transform: scale(0.97);
+}
+
+/* Main Stage */
+.atelier-main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.compose-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.star-mark {
+  font-size: 0.85rem;
+  color: var(--ribbon);
+  letter-spacing: 0.2em;
+  margin-bottom: 1px;
+}
+
+.compose-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.name-readout-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 3px;
+}
+
+.name-display {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--ribbon);
+  transition: color 0.3s ease;
+}
+
+.name-display.is-placeholder {
+  color: var(--muted-ink);
+  opacity: 0.78;
+}
+
+.name-counter {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted-ink);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+}
+
+.vibe-subtitle {
+  margin: 6px 0 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted-ink);
+}
+
+.vibe-pill {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--ribbon) 42%, var(--border));
+  color: var(--ribbon);
+  background: color-mix(in oklab, var(--ribbon) 8%, var(--surface));
+}
+
+.sample-chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.sample-label {
+  font-size: 0.78rem;
+  color: var(--muted-ink);
+  margin-right: 2px;
+}
+
+.sample-chip {
+  border: 1px dashed var(--border);
+  background: color-mix(in oklab, var(--surface) 76%, transparent);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.sample-chip:hover {
+  border-style: solid;
+  border-color: var(--ribbon);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+.finalized-header {
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.finalized-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted-ink);
+}
+
+/* Bouquet Layout */
+.stage-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.stage-layout.is-finalized {
+  display: grid;
+  grid-template-columns: minmax(290px, 1.15fr) minmax(270px, 0.85fr);
+  align-items: center;
+  gap: 28px;
+  margin-top: 4px;
+}
+
+.bouquet-frame {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bouquet-stage-box {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 640 / 700;
+  max-height: clamp(250px, 44dvh, 435px);
+  user-select: none;
+}
+
+.stage-layout.is-finalized .bouquet-stage-box {
+  width: min(100%, 490px);
+  max-height: 68dvh;
+}
+
+.stage-vibe-aura {
+  position: absolute;
+  inset: -4% -8%;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.55s ease;
+}
+
+.stage-wrap-layer {
+  position: absolute;
+  pointer-events: none;
+  transition:
+    left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.stage-wrap-layer.is-empty-wrap,
+.stage-ribbon-bow.is-empty-wrap {
+  opacity: 0.92;
+}
+
+.stage-shadow-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.shadow-bloom-slot {
+  position: absolute;
+  transform-origin: 50% 80%;
+}
+
+.shadow-bloom-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.22;
+  filter: brightness(0.28) sepia(0.55) blur(0.9px);
+}
+
+.shadow-bloom-img.is-dark-shadow {
+  opacity: 0.2;
+  filter: brightness(1.45) saturate(0.12) blur(0.9px);
+}
+
+.stage-wrap-img,
+.stage-bow-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transition: filter 0.38s ease;
+}
+
+.stage-bow-img {
+  height: auto;
+  object-fit: contain;
+}
+
+.stage-ribbon-bow {
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 22;
+  pointer-events: none;
+  transition:
+    top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.stage-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stage-back-svg {
+  z-index: 2;
+}
+
+/* Funnel-clipped container so stems & leaves tuck inside the wrap without poking through sides */
+.stage-pocket-contents {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.stage-pocket-shadow {
+  position: absolute;
+  transform: translate(-50%, -45%);
+  z-index: 20;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(28, 16, 8, 0.36) 0%,
+    rgba(28, 16, 8, 0.16) 52%,
+    transparent 78%
+  );
+  transition: left 0.42s ease, top 0.42s ease, width 0.42s ease, height 0.42s ease;
+}
+
+.stage-foliage-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.stage-foliage-anchor {
+  position: absolute;
+  transform-origin: 50% 78%;
+  transition:
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-foliage-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 10px rgba(22, 14, 10, 0.22));
+}
+
+.stage-blooms-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.stage-blooms-layer.front-focal-layer {
+  z-index: 16;
+}
+
+.stage-bloom-slot {
+  position: absolute;
+  transform-origin: 50% 72%;
+  pointer-events: none;
+  transition:
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-bloom-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 82%;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+.stage-bloom-btn:hover,
+.stage-bloom-btn:focus-visible {
+  transform: scale(1.07) translateY(-4px);
+  outline: none;
+}
+
+.stage-bloom-btn.is-selected {
+  transform: scale(1.08) translateY(-5px);
+}
+
+.stage-bloom-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.depth-back .stage-bloom-img {
+  filter: drop-shadow(0 4px 7px rgba(20, 12, 8, 0.18)) brightness(0.92);
+}
+
+.depth-mid .stage-bloom-img {
+  filter: drop-shadow(0 8px 12px rgba(20, 12, 8, 0.24)) brightness(0.98);
+}
+
+.depth-front .stage-bloom-img {
+  filter: drop-shadow(0 13px 18px rgba(20, 12, 8, 0.32)) brightness(1.02);
+}
+
+.stage-bloom-btn.is-selected .stage-bloom-img {
+  filter: drop-shadow(0 0 0 2px var(--ribbon))
+    drop-shadow(0 12px 20px rgba(20, 12, 8, 0.34));
+}
+
+.stage-front-svg {
+  z-index: 25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-bloom-btn {
+    animation: stemBloom 0.56s cubic-bezier(0.22, 1.24, 0.36, 1) both;
+  }
+
+  .stage-foliage-img {
+    animation: foliageUnfurl 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .name-banner-group {
+    animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .bouquet-stage-box.has-breeze .breeze-sway-bloom {
+    transform-origin: 50% 85%;
+    animation: flowerBreeze 5.8s ease-in-out infinite;
+  }
+
+  .bouquet-stage-box.has-breeze .breeze-sway-leaf {
+    transform-origin: 50% 82%;
+    animation: leafBreeze 6.4s ease-in-out infinite;
+  }
+
+  .bouquet-stage-box.has-breeze .stage-bow-img {
+    transform-origin: 50% 18%;
+    animation: bowFlutter 6.8s ease-in-out infinite;
+  }
+
+  .bouquet-stage-box.has-breeze .shadow-bloom-img {
+    transform-origin: 50% 85%;
+    animation: shadowBreath 6.2s ease-in-out infinite;
+  }
+}
+
+@keyframes flowerBreeze {
+  0%,
+  100% {
+    transform: rotate(-1.3deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-2px);
+  }
+}
+
+@keyframes leafBreeze {
+  0%,
+  100% {
+    transform: rotate(-1.9deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes bowFlutter {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1.1deg);
+  }
+}
+
+@keyframes shadowBreath {
+  0%,
+  100% {
+    transform: rotate(-1.2deg) scale(0.99);
+  }
+  50% {
+    transform: rotate(1.2deg) scale(1.015);
+  }
+}
+
+@keyframes stemBloom {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.42) rotate(-9deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes foliageUnfurl {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Selected Flower Callout */
+.bloom-inspector {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  max-width: 470px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 94%, transparent);
+  box-shadow:
+    0 10px 24px rgba(24, 16, 10, 0.1),
+    0 2px 5px rgba(24, 16, 10, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.bloom-inspector-badge {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: var(--ribbon);
+  color: var(--ribbon-ink);
+}
+
+.bloom-inspector-text {
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.bloom-inspector-text p {
+  margin: 2px 0 0;
+  color: var(--muted-ink);
+}
+
+.latin-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92em;
+  color: var(--muted-ink);
+}
+
+/* Tactile Specimen Keyboard Tray */
+.keyboard-shell {
+  width: 100%;
+  max-width: 780px;
+  margin-top: 8px;
+  padding: 10px 14px 15px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    to bottom var(--in-oklab),
+    color-mix(in oklab, var(--surface) 88%, transparent),
+    color-mix(in oklab, var(--bg-end) 55%, var(--surface))
+  );
+  box-shadow:
+    0 16px 34px rgba(28, 20, 14, 0.1),
+    0 2px 6px rgba(28, 20, 14, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.key-preview-strip {
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 7px;
+  font-size: 0.82rem;
+  color: var(--muted-ink);
+  text-align: center;
+}
+
+.key-preview-content {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.key-preview-sep {
+  color: var(--ribbon);
+}
+
+.keyboard-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.flower-key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 60px;
+  height: 56px;
+  padding: 3px 3px 4px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  box-shadow:
+    0 2px 0 color-mix(in oklab, var(--border) 82%, var(--ink) 18%),
+    0 3px 6px rgba(28, 18, 10, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.flower-key:hover:not(:disabled),
+.flower-key:focus-visible:not(:disabled) {
+  border-color: var(--ribbon);
+  transform: translateY(-2px);
+}
+
+.flower-key:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.flower-key:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.flower-key-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+}
+
+.flower-key-art .botanical-sprite {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+.flower-key-letter {
+  font-family: var(--font-sans);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.flower-key.action-key {
+  width: 58px;
+  justify-content: center;
+  gap: 4px;
+  background: color-mix(in oklab, var(--surface) 75%, var(--border) 25%);
+}
+
+.flower-key.ok-key {
+  width: 66px;
+  justify-content: center;
+  gap: 4px;
+  background: var(--ribbon);
+  border-color: var(--ribbon-shade);
+  color: var(--ribbon-ink);
+  box-shadow: 0 2px 0 var(--ribbon-shade);
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.12s ease;
+}
+
+.flower-key.ok-key .flower-key-letter {
+  color: var(--ribbon-ink);
+}
+
+/* Finalized Sidebar: Layered Enclosure Card + Paper Picker + Actions */
+.finalized-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.enclosure-card {
+  position: relative;
+  padding: 24px 22px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow:
+    0 14px 32px rgba(24, 16, 10, 0.11),
+    0 3px 8px rgba(24, 16, 10, 0.05),
+    inset 0 0 0 5px color-mix(in oklab, var(--surface) 85%, var(--border) 15%);
+}
+
+.enclosure-seal-pin {
+  position: absolute;
+  top: -18px;
+  right: 18px;
+}
+
+.enclosure-body {
+  min-height: 76px;
+  padding-right: 40px;
+}
+
+.enclosure-to {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--muted-ink);
+}
+
+.enclosure-msg {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.enclosure-from {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.02rem;
+  text-align: right;
+  color: var(--muted-ink);
+}
+
+.enclosure-empty {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted-ink);
+}
+
+.enclosure-edit-btn {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.enclosure-edit-btn:hover {
+  border-color: var(--ribbon);
+  color: var(--ribbon);
+}
+
+/* Paper Theme Picker */
+.paper-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  box-shadow: 0 6px 18px rgba(24, 16, 10, 0.06);
+}
+
+.paper-picker-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted-ink);
+}
+
+.paper-swatches {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.paper-swatch-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in oklab, var(--ink) 30%, transparent);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.paper-swatch-btn:hover {
+  transform: scale(1.08);
+}
+
+.paper-swatch-btn.is-active {
+  border-color: var(--ribbon);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ribbon);
+}
+
+/* Buttons */
+.finalized-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.16s ease, border-color 0.16s ease, background-color 0.3s ease;
+}
+
+.btn-primary {
+  border: 1px solid var(--ribbon-shade);
+  background: var(--ribbon);
+  color: var(--ribbon-ink);
+  box-shadow: 0 4px 12px rgba(24, 14, 10, 0.14);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(24, 14, 10, 0.05);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.full-span {
+  grid-column: 1 / -1;
+}
+
+/* Sealed Gift Envelope Splash */
+.envelope-reveal-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.envelope-card {
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  padding: 36px 28px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow:
+    0 20px 50px rgba(24, 16, 10, 0.16),
+    inset 0 0 0 6px color-mix(in oklab, var(--surface) 88%, var(--border) 12%);
+}
+
+.envelope-kicker {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ribbon);
+}
+
+.envelope-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.envelope-sub {
+  margin: 0 0 26px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted-ink);
+}
+
+.break-seal-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 28px;
+  border-radius: 16px;
+  border: 1px dashed var(--border);
+  background: color-mix(in oklab, var(--bg-start) 65%, var(--surface));
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.break-seal-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--ribbon);
+  border-style: solid;
+}
+
+/* Native <dialog> Modals */
+dialog.atelier-dialog {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  width: min(560px, calc(100vw - 28px));
+  max-height: calc(100dvh - 36px);
+  box-shadow: 0 24px 60px rgba(18, 12, 8, 0.28);
+}
+
+dialog.atelier-dialog.floriography-dialog {
+  width: min(720px, calc(100vw - 28px));
+}
+
+dialog.atelier-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.atelier-dialog::backdrop {
+  background: rgba(22, 16, 12, 0.52);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-card {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dialog-kicker {
+  margin: 0 0 2px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ribbon);
+}
+
+.dialog-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--ink);
+}
+
+.gift-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.field-label input,
+.field-label textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: color-mix(in oklab, var(--bg-start) 40%, var(--surface));
+  color: var(--ink);
+  resize: vertical;
+}
+
+.field-label input:focus,
+.field-label textarea:focus {
+  outline: 2px solid var(--ribbon);
+  outline-offset: 1px;
+}
+
+.char-hint {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-ink);
+}
+
+.seal-fieldset {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px 12px;
+  margin: 0;
+}
+
+.seal-fieldset legend {
+  padding: 0 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted-ink);
+}
+
+.seal-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.seal-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seal-option:hover {
+  background: color-mix(in oklab, var(--border) 22%, transparent);
+}
+
+.seal-option.is-active {
+  border-color: var(--ribbon);
+  background: color-mix(in oklab, var(--ribbon) 10%, transparent);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Floriography Ledger */
+.ledger-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.ledger-tab {
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ledger-tab.is-active {
+  background: var(--ribbon);
+  border-color: var(--ribbon);
+  color: var(--ribbon-ink);
+}
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  max-height: 56dvh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ledger-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--bg-start) 45%, var(--surface));
+}
+
+.ledger-art {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ledger-letter {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.ledger-info h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.ledger-meaning {
+  margin: 3px 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ribbon);
+}
+
+.ledger-note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: var(--muted-ink);
+}
+
+/* Focus & Forced Colors accessibility */
+:focus-visible {
+  outline: 2px solid var(--ribbon);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .flower-key,
+  .topbar-pill,
+  .enclosure-card,
+  dialog.atelier-dialog {
+    border: 1px solid ButtonText;
+  }
+  .paper-swatch-btn {
+    forced-color-adjust: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 820px) {
+  .stage-layout.is-finalized {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .atelier-root::before {
+    inset: 4px;
+  }
+  .flower-key {
+    width: calc((100% - 54px) / 10);
+    min-width: 30px;
+    height: 52px;
+    padding: 3px 1px 4px;
+  }
+  .flower-key-art img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  .flower-key.action-key,
+  .flower-key.ok-key {
+    width: auto;
+    padding: 0 10px;
+  }
+  .keyboard-row {
+    gap: 4px;
+  }
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .seal-picker-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hide-xs {
+    display: none;
+  }
+}
