@@ -1,4 +1,4 @@
-import { FLOWERS } from '../data/flowers';
+import { FLOWERS, ORIENTED_FLOWERS } from '../data/flowers';
 import { PaperTheme, WaxSealTheme } from '../data/themes';
 import {
   computeBouquetLayout,
@@ -92,7 +92,7 @@ export async function exportBouquetPng({
     '/botanical/wrap-front-apron.png',
     '/botanical/ribbon-bow.png',
     ...activeFoliage.map((f) => f.src),
-    ...placedFlowers.map((b) => `/botanical/${b.letter}.png`),
+    ...placedFlowers.map((b) => b.spriteSrc),
   ]);
   const loadedEntries = await Promise.all(
     Array.from(uniqueSrcs).map(async (src) => [src, await loadImage(src)] as const)
@@ -201,13 +201,14 @@ export async function exportBouquetPng({
 
   // Back & Mid staggered blooms
   for (const item of placedFlowers.filter((f) => f.depth !== 'front')) {
-    const img = spriteMap.get(`/botanical/${item.letter}.png`);
+    const img = spriteMap.get(item.spriteSrc);
     if (!img) continue;
+    const boxPx = (ORIENTED_FLOWERS.has(item.letter) ? 214 : 156) * item.scale;
     ctx.save();
     ctx.shadowColor = 'rgba(22, 12, 8, 0.20)';
     ctx.shadowBlur = 11;
     ctx.shadowOffsetY = 5;
-    drawSpriteCentered(ctx, img, item.x, item.y, 158 * item.scale, item.rotation);
+    drawSpriteCentered(ctx, img, item.x, item.y + boxPx * 0.06, boxPx, item.rotation);
     ctx.restore();
   }
 
@@ -225,13 +226,14 @@ export async function exportBouquetPng({
 
   // Layer 5: Front focal blooms resting over the tissue collar
   for (const item of placedFlowers.filter((f) => f.depth === 'front')) {
-    const img = spriteMap.get(`/botanical/${item.letter}.png`);
+    const img = spriteMap.get(item.spriteSrc);
     if (!img) continue;
+    const boxPx = (ORIENTED_FLOWERS.has(item.letter) ? 214 : 156) * item.scale;
     ctx.save();
     ctx.shadowColor = 'rgba(22, 12, 8, 0.30)';
     ctx.shadowBlur = 16;
     ctx.shadowOffsetY = 9;
-    drawSpriteCentered(ctx, img, item.x, item.y, 158 * item.scale, item.rotation);
+    drawSpriteCentered(ctx, img, item.x, item.y + boxPx * 0.06, boxPx, item.rotation);
     ctx.restore();
   }
 

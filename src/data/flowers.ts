@@ -575,3 +575,28 @@ export const KEYBOARD_ROWS = [
 ] as const;
 
 export const MAX_NAME_LENGTH = 18;
+
+export type FlowerOrientation = 'left' | 'center' | 'right';
+
+/**
+ * Flowers with dedicated Nano Banana 3-orientation stripped-stem sprites
+ * (`<LETTER>-left.png`, `<LETTER>-center.png`, `<LETTER>-right.png`).
+ */
+export const ORIENTED_FLOWERS = new Set<string>([
+  'A', 'B', 'C', 'D', 'E', 'F',
+  'H', 'I', 'K', 'O', 'P', 'R',
+  'S', 'T', 'U', 'V', 'W', 'X',
+  'Y', 'Z',
+]);
+
+export function getFlowerSpriteUrl(
+  letter: string,
+  orientation: FlowerOrientation
+): string {
+  const ch = letter.toUpperCase();
+  if (ORIENTED_FLOWERS.has(ch)) {
+    return `/botanical/${ch}-${orientation}.png`;
+  }
+  return `/botanical/${ch}.png`;
+}
+

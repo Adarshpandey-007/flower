@@ -1,5 +1,11 @@
 import { forwardRef, useMemo } from 'react';
-import { FLOWERS, FlowerSpec } from '../data/flowers';
+import {
+  FLOWERS,
+  FlowerOrientation,
+  FlowerSpec,
+  getFlowerSpriteUrl,
+  ORIENTED_FLOWERS,
+} from '../data/flowers';
 import { PaperTheme, WaxSealTheme } from '../data/themes';
 import { BouquetVibe } from '../utils/bouquetVibe';
 
@@ -7,6 +13,8 @@ export interface PlacedFlower {
   index: number;
   letter: string;
   spec: FlowerSpec;
+  orientation: FlowerOrientation;
+  spriteSrc: string;
   x: number;
   y: number;
   scale: number;
@@ -315,14 +323,22 @@ export function computeBouquetLayout(name: string): PlacedFlower[] {
     const x = 320 + dx;
     const y = apronTop + dy;
 
+    const orientation: FlowerOrientation =
+      dx < -16 ? 'left' : dx > 16 ? 'right' : 'center';
+    const hasNativeOrient = ORIENTED_FLOWERS.has(letter);
+    // Native curved-stem sprites only need a whisper of tilt; fallback sprites get a soft tilt
+    const finalRotation = hasNativeOrient ? rot * 0.32 : rot * 0.85;
+
     return {
       index,
       letter,
       spec,
+      orientation,
+      spriteSrc: getFlowerSpriteUrl(letter, orientation),
       x,
       y,
       scale: baseScale * spec.sizeBias,
-      rotation: rot,
+      rotation: finalRotation,
       depth,
       zOrder: y,
     };
@@ -365,16 +381,19 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
     const emptyShadowSpecs = useMemo(() => {
       const top = wrap.apronTop;
       return [
-        { src: '/botanical/eucalyptus.png', x: 268, y: top - 96, w: 108, rot: -18, delay: '0s' },
-        { src: '/botanical/R.png', x: 332, y: top - 102, w: 116, rot: 4, delay: '0.6s' },
-        { src: '/botanical/A.png', x: 286, y: top - 52, w: 108, rot: -10, delay: '1.2s' },
-        { src: '/botanical/L.png', x: 348, y: top - 48, w: 108, rot: 12, delay: '1.8s' },
+        { src: '/botanical/eucalyptus.png', x: 266, y: top - 96, w: 120, rot: -16, delay: '0s' },
+        { src: '/botanical/R-center.png', x: 326, y: top - 90, w: 185, rot: 2, delay: '0.6s' },
+        { src: '/botanical/A-left.png', x: 282, y: top - 44, w: 175, rot: -4, delay: '1.2s' },
+        { src: '/botanical/L.png', x: 352, y: top - 46, w: 125, rot: 12, delay: '1.8s' },
       ];
     }, [wrap.apronTop]);
 
     const renderBloomSlot = (item: PlacedFlower, orderIdx: number, zBase: number) => {
       const isSelected = selectedIndex === item.index;
-      const spritePx = 158 * item.scale;
+      const hasNative = ORIENTED_FLOWERS.has(item.letter);
+      // Long-stem sprites include ~55% stem height, so a ~214px square box keeps bloom heads
+      // consistent with legacy tighter crops (~154px) while plunging long stems into the wrap
+      const boxPx = (hasNative ? 214 : 156) * item.scale;
       return (
         <div
           key={`bloom-${item.index}-${item.letter}`}
@@ -382,9 +401,10 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
           style={{
             left: toPctX(item.x),
             top: toPctY(item.y),
-            width: toPctX(spritePx),
+            width: toPctX(boxPx),
+            height: toPctY(boxPx),
             zIndex: zBase + orderIdx,
-            transform: `translate(-50%, -50%) rotate(${item.rotation}deg)`,
+            transform: `translate(-50%, -44%) rotate(${item.rotation}deg)`,
           }}
         >
           <div
@@ -400,7 +420,7 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
               onClick={() => onSelectFlower?.(item)}
             >
               <img
-                src={`/botanical/${item.letter}.png`}
+                src={item.spriteSrc}
                 alt=""
                 draggable={false}
                 className="stage-bloom-img"
@@ -488,7 +508,8 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
                     left: toPctX(item.x),
                     top: toPctY(item.y),
                     width: toPctX(item.w),
-                    transform: `translate(-50%, -50%) rotate(${item.rot}deg)`,
+                    height: toPctY(item.w),
+                    transform: `translate(-50%, -44%) rotate(${item.rot}deg)`,
                   }}
                 >
                   <img
