@@ -450,8 +450,12 @@ textarea {
 .stage-foliage-layer {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
+}
+
+.stage-foliage-layer.accent-foliage-layer {
+  z-index: 12;
 }
 
 .stage-foliage-anchor {

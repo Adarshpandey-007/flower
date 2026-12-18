@@ -12,3 +12,6 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+
+# Raw external sprite sheets (extracted PNGs live in public/botanical/)
+outside/

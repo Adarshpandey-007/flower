@@ -178,12 +178,12 @@ export async function exportBouquetPng({
   ctx.closePath();
   ctx.clip();
 
-  // Foliage
+  // Frame Foliage (Role 1 & 2)
   ctx.save();
   ctx.shadowColor = 'rgba(20, 14, 10, 0.18)';
   ctx.shadowBlur = 10;
   ctx.shadowOffsetY = 5;
-  for (const sprig of activeFoliage) {
+  for (const sprig of activeFoliage.filter((f) => f.role === 'frame')) {
     const img = spriteMap.get(sprig.src);
     if (img) {
       drawSpriteCentered(
@@ -191,7 +191,7 @@ export async function exportBouquetPng({
         img,
         sprig.x,
         sprig.y,
-        142 * sprig.scale,
+        148 * sprig.scale,
         sprig.rotation,
         Boolean(sprig.flipX)
       );
@@ -211,6 +211,27 @@ export async function exportBouquetPng({
     drawSpriteCentered(ctx, img, item.x, item.y + boxPx * 0.06, boxPx, item.rotation);
     ctx.restore();
   }
+
+  // Accent Foliage & Spot Fillers woven between mid & front blooms (Role 3 & 4)
+  ctx.save();
+  ctx.shadowColor = 'rgba(20, 14, 10, 0.16)';
+  ctx.shadowBlur = 9;
+  ctx.shadowOffsetY = 4;
+  for (const sprig of activeFoliage.filter((f) => f.role === 'accent')) {
+    const img = spriteMap.get(sprig.src);
+    if (img) {
+      drawSpriteCentered(
+        ctx,
+        img,
+        sprig.x,
+        sprig.y,
+        144 * sprig.scale,
+        sprig.rotation,
+        Boolean(sprig.flipX)
+      );
+    }
+  }
+  ctx.restore();
 
   // Layer 4: Low Ruffled Tissue Collar
   const tissueImg = spriteMap.get('/botanical/wrap-tissue-collar.png');

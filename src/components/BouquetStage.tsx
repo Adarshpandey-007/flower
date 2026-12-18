@@ -25,6 +25,7 @@ export interface PlacedFlower {
 
 export interface FoliagePlacement {
   src: string;
+  role: 'frame' | 'accent';
   x: number;
   y: number;
   scale: number;
@@ -145,84 +146,106 @@ export function computeWrapGeometry(count: number): KoreanWrapGeometry {
 }
 
 /**
- * Computes framing & filler foliage emerging from behind blooms against the cloud wrap.
+ * Computes 4-role modular florist foliage:
+ * - 'frame': Collar & arching movement greenery (Silver Dollar Eucalyptus, Plumosus Fern, Italian Ruscus, Willow Eucalyptus)
+ * - 'accent': Mid-level textural & ethereal fillers (Seeded Eucalyptus, Dusty Miller, Baby's Breath) tucked between blooms
  */
 export function computeFoliageLayout(count: number, wrap: KoreanWrapGeometry): FoliagePlacement[] {
   if (count === 0) return [];
   const spread = wrap.cloudW / 410;
-  const topBase = wrap.apronTop - 108;
+  const topBase = wrap.apronTop - 110;
 
   const specs: FoliagePlacement[] = [
+    // Frame & Collar (back layer behind blooms)
     {
       src: '/botanical/eucalyptus.png',
-      x: 320 - 110 * spread,
-      y: topBase - 16,
+      role: 'frame',
+      x: 320 - 112 * spread,
+      y: topBase - 14,
       scale: 0.94 + Math.min(count, 10) * 0.01,
       rotation: -22,
     },
     {
       src: '/botanical/eucalyptus.png',
-      x: 320 + 110 * spread,
-      y: topBase - 16,
+      role: 'frame',
+      x: 320 + 112 * spread,
+      y: topBase - 14,
       scale: 0.94 + Math.min(count, 10) * 0.01,
       rotation: 22,
       flipX: true,
     },
     {
-      src: '/botanical/fern.png',
-      x: 320 - 66 * spread,
-      y: topBase - 42,
-      scale: 0.92 + Math.min(count, 10) * 0.01,
-      rotation: -12,
+      src: '/botanical/plumosus-fern.png',
+      role: 'frame',
+      x: 320 - 72 * spread,
+      y: topBase - 46,
+      scale: 0.96 + Math.min(count, 10) * 0.01,
+      rotation: -14,
     },
     {
-      src: '/botanical/fern.png',
-      x: 320 + 66 * spread,
-      y: topBase - 40,
-      scale: 0.92 + Math.min(count, 10) * 0.01,
-      rotation: 12,
+      src: '/botanical/plumosus-fern.png',
+      role: 'frame',
+      x: 320 + 72 * spread,
+      y: topBase - 44,
+      scale: 0.96 + Math.min(count, 10) * 0.01,
+      rotation: 14,
       flipX: true,
     },
     {
-      src: '/botanical/ruscus.png',
-      x: 320,
-      y: topBase - 54,
+      src: '/botanical/italian-ruscus.png',
+      role: 'frame',
+      x: 320 - 14 * spread,
+      y: topBase - 58,
+      scale: 0.95,
+      rotation: -6,
+    },
+    {
+      src: '/botanical/willow-eucalyptus.png',
+      role: 'frame',
+      x: 320 + 28 * spread,
+      y: topBase - 52,
+      scale: 0.94,
+      rotation: 10,
+      flipX: true,
+    },
+    // Mid-level textural contrast & ethereal Baby's Breath spot fillers
+    {
+      src: '/botanical/seeded-eucalyptus.png',
+      role: 'accent',
+      x: 320 - 78 * spread,
+      y: topBase + 16,
+      scale: 0.88,
+      rotation: -18,
+    },
+    {
+      src: '/botanical/dusty-miller.png',
+      role: 'accent',
+      x: 320 + 78 * spread,
+      y: topBase + 18,
+      scale: 0.86,
+      rotation: 18,
+      flipX: true,
+    },
+    {
+      src: '/botanical/babysbreath.png',
+      role: 'accent',
+      x: 320 - 40 * spread,
+      y: topBase - 24,
       scale: 0.9,
-      rotation: 2,
-    },
-    {
-      src: '/botanical/babysbreath.png',
-      x: 320 - 88 * spread,
-      y: topBase + 22,
-      scale: 0.84,
-      rotation: -20,
-    },
-    {
-      src: '/botanical/babysbreath.png',
-      x: 320 + 88 * spread,
-      y: topBase + 22,
-      scale: 0.84,
-      rotation: 20,
-      flipX: true,
-    },
-    {
-      src: '/botanical/babysbreath.png',
-      x: 320 - 34 * spread,
-      y: topBase - 36,
-      scale: 0.8,
       rotation: -8,
     },
     {
-      src: '/botanical/ruscus.png',
-      x: 320 + 36 * spread,
-      y: topBase - 34,
-      scale: 0.82,
+      src: '/botanical/babysbreath.png',
+      role: 'accent',
+      x: 320 + 42 * spread,
+      y: topBase - 20,
+      scale: 0.88,
       rotation: 9,
       flipX: true,
     },
   ];
 
-  return specs.slice(0, Math.min(specs.length, 3 + count));
+  return specs.slice(0, Math.min(specs.length, 4 + count));
 }
 
 /**
@@ -382,11 +405,20 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
       const top = wrap.apronTop;
       return [
         { src: '/botanical/eucalyptus.png', x: 266, y: top - 96, w: 120, rot: -16, delay: '0s' },
-        { src: '/botanical/R-center.png', x: 326, y: top - 90, w: 185, rot: 2, delay: '0.6s' },
+        { src: '/botanical/R-center.png', x: 324, y: top - 88, w: 185, rot: 2, delay: '0.6s' },
         { src: '/botanical/A-left.png', x: 282, y: top - 44, w: 175, rot: -4, delay: '1.2s' },
-        { src: '/botanical/L.png', x: 352, y: top - 46, w: 125, rot: 12, delay: '1.8s' },
+        { src: '/botanical/L-right.png', x: 354, y: top - 44, w: 175, rot: 4, delay: '1.8s' },
       ];
     }, [wrap.apronTop]);
+
+    const frameFoliage = useMemo(
+      () => activeFoliage.filter((f) => f.role === 'frame'),
+      [activeFoliage]
+    );
+    const accentFoliage = useMemo(
+      () => activeFoliage.filter((f) => f.role === 'accent'),
+      [activeFoliage]
+    );
 
     const renderBloomSlot = (item: PlacedFlower, orderIdx: number, zBase: number) => {
       const isSelected = selectedIndex === item.index;
@@ -524,17 +556,17 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
             </div>
           )}
 
-          {/* Framing & Filler Foliage */}
+          {/* Role 1 & 2: Collar & Arching Frame Foliage (behind blooms) */}
           {hasFlowers && (
             <div className="stage-foliage-layer" aria-hidden="true">
-              {activeFoliage.map((sprig, idx) => (
+              {frameFoliage.map((sprig, idx) => (
                 <div
-                  key={`foliage-${idx}`}
+                  key={`foliage-frame-${idx}`}
                   className="stage-foliage-anchor"
                   style={{
                     left: toPctX(sprig.x),
                     top: toPctY(sprig.y),
-                    width: toPctX(142 * sprig.scale),
+                    width: toPctX(148 * sprig.scale),
                     transform: `translate(-50%, -50%) rotate(${sprig.rotation}deg) scaleX(${
                       sprig.flipX ? -1 : 1
                     })`,
@@ -557,10 +589,43 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
             </div>
           )}
 
-          {/* Back & Mid Staggered Blooms (behind the low ruffled tissue collar) */}
+          {/* Back & Mid Staggered Blooms */}
           <div className="stage-blooms-layer">
             {backAndMidFlowers.map((item, idx) => renderBloomSlot(item, idx, 4))}
           </div>
+
+          {/* Role 3 & 4: Mid Textural Contrast & Baby's Breath Spot Fillers (woven between mid & front blooms!) */}
+          {hasFlowers && accentFoliage.length > 0 && (
+            <div className="stage-foliage-layer accent-foliage-layer" aria-hidden="true">
+              {accentFoliage.map((sprig, idx) => (
+                <div
+                  key={`foliage-accent-${idx}`}
+                  className="stage-foliage-anchor"
+                  style={{
+                    left: toPctX(sprig.x),
+                    top: toPctY(sprig.y),
+                    width: toPctX(144 * sprig.scale),
+                    transform: `translate(-50%, -50%) rotate(${sprig.rotation}deg) scaleX(${
+                      sprig.flipX ? -1 : 1
+                    })`,
+                  }}
+                >
+                  <div
+                    className="breeze-sway-leaf"
+                    style={{ animationDelay: `${(idx * 0.55 + 0.3).toFixed(2)}s` }}
+                  >
+                    <img
+                      src={sprig.src}
+                      alt=""
+                      draggable={false}
+                      className="stage-foliage-img"
+                      style={{ animationDelay: `${idx * 45}ms` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Layer 4: Low Ruffled Ivory Tissue Collar */}
           <div
