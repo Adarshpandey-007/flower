@@ -9,6 +9,8 @@ export interface BouquetVibe {
   ribbonInk: string;
   ribbonFilter: string;
   auraColor: string;
+  washPrimary: string;
+  washSecondary: string;
 }
 
 const LETTER_FAMILY: Record<string, Exclude<BouquetVibeId, 'empty' | 'wildflower'>> = {
@@ -50,6 +52,8 @@ const VIBES: Record<BouquetVibeId, BouquetVibe> = {
     ribbonInk: '#fffcf5',
     ribbonFilter: 'none',
     auraColor: 'rgba(186, 150, 114, 0.14)',
+    washPrimary: 'rgba(202, 166, 126, 0.16)',
+    washSecondary: 'rgba(176, 146, 118, 0.12)',
   },
   romance: {
     id: 'romance',
@@ -60,6 +64,8 @@ const VIBES: Record<BouquetVibeId, BouquetVibe> = {
     ribbonInk: '#fffcf5',
     ribbonFilter: 'sepia(0.62) hue-rotate(-38deg) saturate(2.45) brightness(0.66)',
     auraColor: 'rgba(196, 86, 102, 0.14)',
+    washPrimary: 'rgba(204, 102, 118, 0.17)',
+    washSecondary: 'rgba(222, 154, 146, 0.13)',
   },
   meadow: {
     id: 'meadow',
@@ -70,6 +76,8 @@ const VIBES: Record<BouquetVibeId, BouquetVibe> = {
     ribbonInk: '#fffcf5',
     ribbonFilter: 'sepia(0.76) hue-rotate(-4deg) saturate(2.15) brightness(0.82)',
     auraColor: 'rgba(220, 165, 62, 0.16)',
+    washPrimary: 'rgba(224, 174, 78, 0.18)',
+    washSecondary: 'rgba(198, 128, 72, 0.13)',
   },
   twilight: {
     id: 'twilight',
@@ -80,6 +88,8 @@ const VIBES: Record<BouquetVibeId, BouquetVibe> = {
     ribbonInk: '#fffcf5',
     ribbonFilter: 'sepia(0.48) hue-rotate(202deg) saturate(1.9) brightness(0.66)',
     auraColor: 'rgba(118, 106, 178, 0.15)',
+    washPrimary: 'rgba(130, 116, 186, 0.17)',
+    washSecondary: 'rgba(104, 134, 182, 0.13)',
   },
   ivory: {
     id: 'ivory',
@@ -90,6 +100,8 @@ const VIBES: Record<BouquetVibeId, BouquetVibe> = {
     ribbonInk: '#fffcf5',
     ribbonFilter: 'sepia(0.48) hue-rotate(68deg) saturate(1.55) brightness(0.76)',
     auraColor: 'rgba(128, 164, 134, 0.15)',
+    washPrimary: 'rgba(132, 168, 138, 0.17)',
+    washSecondary: 'rgba(202, 186, 152, 0.14)',
   },
   wildflower: {
     id: 'wildflower',
@@ -100,6 +112,8 @@ const VIBES: Record<BouquetVibeId, BouquetVibe> = {
     ribbonInk: '#fffcf5',
     ribbonFilter: 'sepia(0.64) hue-rotate(-20deg) saturate(2.05) brightness(0.72)',
     auraColor: 'rgba(198, 128, 86, 0.15)',
+    washPrimary: 'rgba(206, 132, 92, 0.17)',
+    washSecondary: 'rgba(156, 138, 174, 0.12)',
   },
 };
 

@@ -24,6 +24,7 @@ export const GiftNoteCard: React.FC<GiftNoteCardProps> = ({
 
   return (
     <aside className="enclosure-card" aria-label="Bouquet gift note card">
+      <div className="enclosure-wash-accent" aria-hidden="true" />
       <div className="enclosure-seal-pin">
         <WaxSeal seal={seal} monogram={recipientInitial} size={52} />
       </div>

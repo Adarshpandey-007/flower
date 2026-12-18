@@ -10,6 +10,8 @@
   --ribbon-shade: #692f36;
   --ribbon-ink: #fffcf5;
   --vibe-aura: rgba(186, 150, 114, 0.14);
+  --vibe-wash-1: rgba(202, 166, 126, 0.16);
+  --vibe-wash-2: rgba(176, 146, 118, 0.12);
   --in-oklab: ;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-hand: 'Caveat', 'Segoe Script', cursive;
@@ -57,6 +59,7 @@ textarea {
   display: flex;
   flex-direction: column;
   isolation: isolate;
+  overflow-x: hidden;
 }
 
 /* Tactile museum folio double-hairline frame */
@@ -65,30 +68,80 @@ textarea {
   position: fixed;
   inset: 10px;
   pointer-events: none;
-  border: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 62%, transparent);
+  box-shadow: inset 0 0 0 4px color-mix(in oklab, var(--bg-start) 40%, transparent),
+    inset 0 0 0 5px color-mix(in oklab, var(--border) 34%, transparent);
   border-radius: 14px;
-  z-index: 0;
+  z-index: 1;
 }
 
-/* Cold-press 300gsm watercolor paper grain & warm ambient sunlight */
+/* Dynamic translucent watercolor pigment corner washes */
+.watercolor-washes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background-image:
+    radial-gradient(ellipse 46% 36% at 8% 12%, var(--vibe-wash-1), transparent 72%),
+    radial-gradient(ellipse 42% 38% at 92% 16%, var(--vibe-wash-2), transparent 74%),
+    radial-gradient(ellipse 48% 40% at 88% 88%, var(--vibe-wash-1), transparent 74%),
+    radial-gradient(ellipse 44% 34% at 10% 90%, var(--vibe-wash-2), transparent 72%);
+  transition: background-image 0.55s ease;
+}
+
+/* Real SVG fractal cold-press 300gsm paper tooth + warm daylight sheen */
 .paper-grain-backdrop {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+
+.atelier-root.is-dark .paper-grain-backdrop {
+  mix-blend-mode: soft-light;
   opacity: 0.45;
-  background-image:
-    radial-gradient(ellipse at 20% 10%, rgba(255, 250, 236, 0.42), transparent 52%),
-    radial-gradient(
-      color-mix(in oklab, var(--ink) 8%, transparent) 0.9px,
-      transparent 0
-    ),
-    radial-gradient(
-      color-mix(in oklab, var(--ink) 5%, transparent) 0.8px,
-      transparent 0
-    );
-  background-size: 100% 100%, 19px 19px, 11px 11px;
-  background-position: 0 0, 0 0, 6px 8px;
+}
+
+.cold-press-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle pressed-herbarium botanical watermarks in far corners */
+.atelier-corner-botanicals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.corner-sprig {
+  position: absolute;
+  width: clamp(130px, 16vw, 220px);
+  height: auto;
+  opacity: 0.11;
+  filter: sepia(0.35) saturate(0.65) blur(0.4px);
+}
+
+.atelier-root.is-dark .corner-sprig {
+  opacity: 0.085;
+  filter: saturate(0.45) brightness(1.15) blur(0.4px);
+}
+
+.corner-sprig.corner-tl {
+  top: 52px;
+  left: -26px;
+  transform: rotate(24deg);
+}
+
+.corner-sprig.corner-br {
+  bottom: -24px;
+  right: -18px;
+  transform: rotate(-18deg);
 }
 
 /* Topbar */
@@ -102,7 +155,7 @@ textarea {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 18px 26px 4px;
+  padding: 14px 28px 2px;
 }
 
 .topbar-left,
@@ -117,9 +170,9 @@ textarea {
   align-items: center;
   gap: 7px;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted-ink);
 }
@@ -129,26 +182,38 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--surface) 86%, transparent);
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, var(--border));
+  background: linear-gradient(
+    145deg var(--in-oklab),
+    color-mix(in oklab, var(--surface) 94%, transparent),
+    color-mix(in oklab, var(--bg-end) 32%, var(--surface))
+  );
   color: var(--ink);
-  border-radius: 999px;
-  padding: 6px 13px;
+  border-radius: 14px 18px 15px 17px;
+  padding: 6px 14px;
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(28, 18, 10, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+  box-shadow:
+    0 3px 9px rgba(28, 18, 10, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.45) inset;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
 }
 
 .topbar-icon-btn {
-  padding: 6px 9px;
+  padding: 6px 10px;
 }
 
 .topbar-pill:hover,
 .topbar-icon-btn:hover {
-  background: var(--surface);
+  background: linear-gradient(
+    145deg var(--in-oklab),
+    var(--surface),
+    color-mix(in oklab, var(--vibe-wash-1) 45%, var(--surface))
+  );
   border-color: var(--ribbon);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(28, 18, 10, 0.12);
 }
 
 .topbar-pill:active,
@@ -164,7 +229,7 @@ textarea {
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 2px 20px 26px;
+  padding: 2px 20px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -172,11 +237,11 @@ textarea {
 
 .compose-header {
   text-align: center;
-  margin-bottom: 42px;
+  margin-bottom: 28px;
 }
 
 .star-mark {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--ribbon);
   letter-spacing: 0.2em;
   margin-bottom: 1px;
@@ -185,10 +250,11 @@ textarea {
 .compose-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
   font-weight: 600;
   letter-spacing: 0.18em;
   color: var(--ink);
+  text-shadow: 0 1px 0 color-mix(in oklab, var(--surface) 60%, transparent);
 }
 
 .name-readout-row {
@@ -201,7 +267,7 @@ textarea {
 .name-display {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.42rem);
   font-weight: 600;
   letter-spacing: 0.24em;
   color: var(--ribbon);
@@ -218,14 +284,15 @@ textarea {
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--muted-ink);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 2px 9px;
-  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  border: 1px solid color-mix(in oklab, var(--ink) 18%, var(--border));
+  border-radius: 14px 12px 15px 11px;
+  padding: 2px 10px;
+  background: color-mix(in oklab, var(--surface) 84%, transparent);
+  box-shadow: 0 2px 5px rgba(28, 18, 10, 0.05);
 }
 
 .vibe-subtitle {
-  margin: 6px 0 0;
+  margin: 7px 0 0;
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -239,12 +306,17 @@ textarea {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 700;
-  font-size: 0.9rem;
-  padding: 1px 10px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in oklab, var(--ribbon) 42%, var(--border));
+  font-size: 0.92rem;
+  padding: 2px 12px;
+  border-radius: 16px 12px 15px 11px;
+  border: 1px solid color-mix(in oklab, var(--ribbon) 46%, var(--border));
   color: var(--ribbon);
-  background: color-mix(in oklab, var(--ribbon) 8%, var(--surface));
+  background: radial-gradient(
+    ellipse at 30% 40%,
+    color-mix(in oklab, var(--ribbon) 14%, var(--surface)),
+    color-mix(in oklab, var(--ribbon) 5%, var(--surface))
+  );
+  box-shadow: 0 2px 8px rgba(28, 18, 10, 0.06);
 }
 
 .sample-chips {
@@ -252,8 +324,8 @@ textarea {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 7px;
+  gap: 7px;
+  margin-top: 8px;
 }
 
 .sample-label {
@@ -263,16 +335,21 @@ textarea {
 }
 
 .sample-chip {
-  border: 1px dashed var(--border);
-  background: color-mix(in oklab, var(--surface) 76%, transparent);
-  border-radius: 999px;
-  padding: 3px 11px;
+  border: 1px dashed color-mix(in oklab, var(--ink) 24%, var(--border));
+  background: linear-gradient(
+    145deg var(--in-oklab),
+    color-mix(in oklab, var(--surface) 88%, transparent),
+    color-mix(in oklab, var(--bg-end) 24%, var(--surface))
+  );
+  border-radius: 14px 11px 16px 12px;
+  padding: 3px 12px;
   font-family: var(--font-serif);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  box-shadow: 0 2px 5px rgba(28, 18, 10, 0.05);
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
 }
 
 .sample-chip:hover {
@@ -290,11 +367,15 @@ textarea {
 .finalized-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   margin: 0;
-  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 14px 10px 15px 11px;
+  border: 1px solid color-mix(in oklab, var(--ink) 16%, var(--border));
+  background: color-mix(in oklab, var(--surface) 74%, transparent);
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted-ink);
 }
@@ -305,15 +386,15 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .stage-layout.is-finalized {
   display: grid;
   grid-template-columns: minmax(290px, 1.15fr) minmax(270px, 0.85fr);
   align-items: center;
-  gap: 28px;
-  margin-top: 4px;
+  gap: 30px;
+  margin-top: 6px;
 }
 
 .bouquet-frame {
@@ -325,9 +406,9 @@ textarea {
 
 .bouquet-stage-box {
   position: relative;
-  width: min(100%, 400px);
+  width: min(100%, 365px);
   aspect-ratio: 640 / 700;
-  max-height: clamp(250px, 44dvh, 435px);
+  max-height: clamp(220px, 37.5dvh, 355px);
   user-select: none;
 }
 
@@ -420,11 +501,7 @@ textarea {
   pointer-events: none;
 }
 
-.stage-back-svg {
-  z-index: 2;
-}
-
-/* Funnel-clipped container so stems & leaves tuck inside the wrap without poking through sides */
+/* Funnel-clipped container */
 .stage-pocket-contents {
   position: absolute;
   inset: 0;
@@ -664,33 +741,36 @@ textarea {
 
 /* Selected Flower Callout */
 .bloom-inspector {
-  margin-top: 6px;
+  margin-top: 8px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 15px;
+  padding: 11px 16px;
   max-width: 470px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--surface) 94%, transparent);
+  border-radius: 14px 12px 15px 11px;
+  border: 1px solid color-mix(in oklab, var(--ink) 18%, var(--border));
+  background:
+    radial-gradient(ellipse at 90% 15%, var(--vibe-wash-1), transparent 60%),
+    linear-gradient(160deg var(--in-oklab), var(--surface), color-mix(in oklab, var(--bg-end) 24%, var(--surface)));
   box-shadow:
-    0 10px 24px rgba(24, 16, 10, 0.1),
+    0 12px 26px rgba(24, 16, 10, 0.12),
     0 2px 5px rgba(24, 16, 10, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    inset 0 0 0 3px color-mix(in oklab, var(--surface) 88%, var(--border) 12%);
 }
 
 .bloom-inspector-badge {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
-  border-radius: 999px;
+  border-radius: 54% 46% 52% 48% / 48% 55% 45% 52%;
   display: grid;
   place-items: center;
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.05rem;
-  background: var(--ribbon);
+  background: linear-gradient(145deg var(--in-oklab), var(--ribbon), var(--ribbon-shade));
   color: var(--ribbon-ink);
+  box-shadow: 0 2px 6px rgba(24, 14, 10, 0.18);
 }
 
 .bloom-inspector-text {
@@ -710,31 +790,35 @@ textarea {
   color: var(--muted-ink);
 }
 
-/* Tactile Specimen Keyboard Tray */
+/* Tactile Watercolor Specimen Press Tray */
 .keyboard-shell {
   width: 100%;
-  max-width: 780px;
-  margin-top: 8px;
-  padding: 10px 14px 15px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: linear-gradient(
-    to bottom var(--in-oklab),
-    color-mix(in oklab, var(--surface) 88%, transparent),
-    color-mix(in oklab, var(--bg-end) 55%, var(--surface))
-  );
+  max-width: 786px;
+  margin-top: -10px;
+  padding: 9px 14px 11px;
+  border-radius: 18px 20px 17px 19px;
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, var(--border));
+  background:
+    radial-gradient(ellipse at 12% 14%, var(--vibe-wash-1), transparent 48%),
+    radial-gradient(ellipse at 88% 88%, var(--vibe-wash-2), transparent 50%),
+    linear-gradient(
+      to bottom var(--in-oklab),
+      color-mix(in oklab, var(--surface) 92%, transparent),
+      color-mix(in oklab, var(--bg-end) 52%, var(--surface))
+    );
   box-shadow:
-    0 16px 34px rgba(28, 20, 14, 0.1),
-    0 2px 6px rgba(28, 20, 14, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    0 18px 38px rgba(28, 20, 14, 0.13),
+    0 4px 10px rgba(28, 20, 14, 0.06),
+    inset 0 0 0 5px color-mix(in oklab, var(--surface) 75%, transparent),
+    inset 0 0 0 6px color-mix(in oklab, var(--border) 48%, transparent);
 }
 
 .key-preview-strip {
-  min-height: 22px;
+  min-height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 7px;
+  margin-bottom: 6px;
   font-size: 0.82rem;
   color: var(--muted-ink);
   text-align: center;
@@ -756,7 +840,7 @@ textarea {
 .keyboard-rows {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .keyboard-row {
@@ -771,24 +855,34 @@ textarea {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  width: 60px;
-  height: 56px;
-  padding: 3px 3px 4px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  width: 58px;
+  height: 52px;
+  padding: 3px 3px 3px;
+  border-radius: 10px 12px 11px 9px;
+  border: 1px solid color-mix(in oklab, var(--ink) 18%, var(--border));
+  background: linear-gradient(
+    165deg var(--in-oklab),
+    var(--surface) 0%,
+    color-mix(in oklab, var(--bg-end) 24%, var(--surface)) 100%
+  );
   cursor: pointer;
   box-shadow:
-    0 2px 0 color-mix(in oklab, var(--border) 82%, var(--ink) 18%),
-    0 3px 6px rgba(28, 18, 10, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease;
+    0 2px 0 color-mix(in oklab, var(--border) 78%, var(--ink) 22%),
+    0 4px 8px rgba(28, 18, 10, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.18s ease, box-shadow 0.16s ease;
 }
 
 .flower-key:hover:not(:disabled),
 .flower-key:focus-visible:not(:disabled) {
   border-color: var(--ribbon);
+  background:
+    radial-gradient(circle at 50% 40%, var(--vibe-wash-1), transparent 72%),
+    var(--surface);
   transform: translateY(-2px);
+  box-shadow:
+    0 4px 0 color-mix(in oklab, var(--ribbon) 42%, var(--border)),
+    0 8px 14px rgba(28, 18, 10, 0.12);
 }
 
 .flower-key:active:not(:disabled) {
@@ -805,12 +899,12 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  height: 32px;
 }
 
 .flower-key-art .botanical-sprite {
-  width: 34px !important;
-  height: 34px !important;
+  width: 31px !important;
+  height: 31px !important;
 }
 
 .flower-key-letter {
@@ -825,25 +919,32 @@ textarea {
   width: 58px;
   justify-content: center;
   gap: 4px;
-  background: color-mix(in oklab, var(--surface) 75%, var(--border) 25%);
+  background: linear-gradient(
+    165deg var(--in-oklab),
+    color-mix(in oklab, var(--surface) 78%, var(--border) 22%),
+    color-mix(in oklab, var(--bg-end) 55%, var(--surface))
+  );
 }
 
 .flower-key.ok-key {
   width: 66px;
   justify-content: center;
   gap: 4px;
-  background: var(--ribbon);
+  background: linear-gradient(155deg var(--in-oklab), var(--ribbon), var(--ribbon-shade));
   border-color: var(--ribbon-shade);
   color: var(--ribbon-ink);
-  box-shadow: 0 2px 0 var(--ribbon-shade);
-  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.12s ease;
+  box-shadow:
+    0 2px 0 var(--ribbon-shade),
+    0 5px 12px rgba(28, 14, 10, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.14s ease;
 }
 
 .flower-key.ok-key .flower-key-letter {
   color: var(--ribbon-ink);
 }
 
-/* Finalized Sidebar: Layered Enclosure Card + Paper Picker + Actions */
+/* Finalized Sidebar: Layered Cotton Cardstock + Watercolor Swatches + Painted Actions */
 .finalized-sidebar {
   display: flex;
   flex-direction: column;
@@ -853,40 +954,82 @@ textarea {
 
 .enclosure-card {
   position: relative;
-  padding: 24px 22px 18px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  padding: 26px 24px 20px;
+  border-radius: 12px 15px 13px 14px;
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, var(--border));
+  background:
+    radial-gradient(ellipse at 12% 12%, var(--vibe-wash-1), transparent 52%),
+    linear-gradient(160deg var(--in-oklab), var(--surface), color-mix(in oklab, var(--bg-end) 24%, var(--surface)));
   box-shadow:
-    0 14px 32px rgba(24, 16, 10, 0.11),
-    0 3px 8px rgba(24, 16, 10, 0.05),
-    inset 0 0 0 5px color-mix(in oklab, var(--surface) 85%, var(--border) 15%);
+    0 16px 36px rgba(24, 16, 10, 0.13),
+    0 4px 10px rgba(24, 16, 10, 0.06),
+    inset 0 0 0 6px color-mix(in oklab, var(--surface) 84%, transparent),
+    inset 0 0 0 7px color-mix(in oklab, var(--border) 48%, transparent);
+}
+
+/* Stacked cotton paper sheet underneath the enclosure card */
+.enclosure-card::before,
+.enclosure-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in oklab, var(--ink) 16%, var(--border));
+  background: color-mix(in oklab, var(--bg-end) 42%, var(--surface));
+  pointer-events: none;
+}
+
+.enclosure-card::before {
+  z-index: -1;
+  transform: rotate(-1.3deg) translate(-4px, 4px);
+  box-shadow: 0 6px 14px rgba(24, 16, 10, 0.08);
+}
+
+.enclosure-card::after {
+  z-index: -2;
+  transform: rotate(1.1deg) translate(4px, 6px);
+  opacity: 0.72;
+}
+
+.enclosure-wash-accent {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 120px;
+  height: 90px;
+  pointer-events: none;
+  border-bottom-right-radius: inherit;
+  background: radial-gradient(circle at 88% 88%, var(--vibe-wash-2), transparent 70%);
 }
 
 .enclosure-seal-pin {
   position: absolute;
   top: -18px;
   right: 18px;
+  z-index: 2;
 }
 
 .enclosure-body {
-  min-height: 76px;
+  position: relative;
+  min-height: 78px;
   padding-right: 40px;
 }
 
 .enclosure-to {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed color-mix(in oklab, var(--border) 75%, transparent);
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   color: var(--muted-ink);
 }
 
 .enclosure-msg {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: 1.5rem;
+  font-size: 1.54rem;
   line-height: 1.25;
   color: var(--ink);
 }
@@ -896,7 +1039,7 @@ textarea {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   text-align: right;
   color: var(--muted-ink);
 }
@@ -904,76 +1047,90 @@ textarea {
 .enclosure-empty {
   margin: 4px 0 0;
   font-size: 0.92rem;
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--muted-ink);
 }
 
 .enclosure-edit-btn {
+  position: relative;
   margin-top: 14px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--border);
-  background: transparent;
-  border-radius: 999px;
-  padding: 5px 12px;
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, var(--border));
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  border-radius: 14px 11px 15px 12px;
+  padding: 5px 13px;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
 }
 
 .enclosure-edit-btn:hover {
   border-color: var(--ribbon);
   color: var(--ribbon);
+  transform: translateY(-1px);
 }
 
-/* Paper Theme Picker */
+/* Paper Theme Picker (Watercolor Pigment Dabs) */
 .paper-picker {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--surface) 80%, transparent);
-  box-shadow: 0 6px 18px rgba(24, 16, 10, 0.06);
+  gap: 11px;
+  padding: 15px 16px;
+  border-radius: 15px 13px 16px 14px;
+  border: 1px solid color-mix(in oklab, var(--ink) 18%, var(--border));
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--vibe-wash-1), transparent 72%),
+    linear-gradient(170deg var(--in-oklab), color-mix(in oklab, var(--surface) 90%, transparent), color-mix(in oklab, var(--bg-end) 35%, var(--surface)));
+  box-shadow:
+    0 10px 24px rgba(24, 16, 10, 0.08),
+    inset 0 0 0 4px color-mix(in oklab, var(--surface) 60%, transparent);
 }
 
 .paper-picker-label {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.17em;
   color: var(--muted-ink);
 }
 
 .paper-swatches {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .paper-swatch-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  border: 2px solid color-mix(in oklab, var(--ink) 30%, transparent);
+  width: 36px;
+  height: 35px;
+  border-radius: 54% 46% 52% 48% / 48% 55% 45% 52%;
+  border: 2px solid color-mix(in oklab, var(--ink) 32%, transparent);
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 5px rgba(24, 14, 8, 0.16),
+    0 3px 8px rgba(24, 14, 8, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .paper-swatch-btn:hover {
-  transform: scale(1.08);
+  transform: scale(1.1) rotate(-4deg);
 }
 
 .paper-swatch-btn.is-active {
   border-color: var(--ribbon);
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ribbon);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.35),
+    0 0 0 3px var(--surface),
+    0 0 0 5px var(--ribbon);
 }
 
-/* Buttons */
+/* Painted Action Buttons */
 .finalized-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -987,33 +1144,44 @@ textarea {
   justify-content: center;
   gap: 8px;
   padding: 11px 16px;
-  border-radius: 11px;
+  border-radius: 12px 14px 11px 13px;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.14s ease, filter 0.16s ease, border-color 0.16s ease, background-color 0.3s ease;
+  transition: transform 0.14s ease, filter 0.16s ease, border-color 0.16s ease, background 0.3s ease, box-shadow 0.18s ease;
 }
 
 .btn-primary {
   border: 1px solid var(--ribbon-shade);
-  background: var(--ribbon);
+  background: linear-gradient(155deg var(--in-oklab), var(--ribbon), var(--ribbon-shade));
   color: var(--ribbon-ink);
-  box-shadow: 0 4px 12px rgba(24, 14, 10, 0.14);
+  box-shadow:
+    0 6px 16px rgba(24, 14, 10, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .btn-primary:hover:not(:disabled) {
   filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(24, 14, 10, 0.22);
 }
 
 .btn-secondary {
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, var(--border));
+  background: linear-gradient(
+    165deg var(--in-oklab),
+    var(--surface),
+    color-mix(in oklab, var(--bg-end) 28%, var(--surface))
+  );
   color: var(--ink);
-  box-shadow: 0 2px 6px rgba(24, 14, 10, 0.05);
+  box-shadow:
+    0 3px 9px rgba(24, 14, 10, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  border-color: var(--ink);
+  border-color: var(--ribbon);
+  transform: translateY(-1px);
 }
 
 .btn-primary:disabled {
@@ -1025,8 +1193,10 @@ textarea {
   grid-column: 1 / -1;
 }
 
-/* Sealed Gift Envelope Splash */
+/* Sealed Gift Envelope Stationery Folio Splash */
 .envelope-reveal-wrap {
+  position: relative;
+  z-index: 2;
   flex: 1;
   display: grid;
   place-items: center;
@@ -1034,16 +1204,54 @@ textarea {
 }
 
 .envelope-card {
-  max-width: 460px;
+  position: relative;
+  max-width: 470px;
   width: 100%;
   text-align: center;
-  padding: 36px 28px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  padding: 40px 30px 34px;
+  border-radius: 16px 18px 15px 17px;
+  border: 1px solid color-mix(in oklab, var(--ink) 22%, var(--border));
+  background:
+    radial-gradient(ellipse at 14% 12%, var(--vibe-wash-1), transparent 52%),
+    radial-gradient(ellipse at 86% 88%, var(--vibe-wash-2), transparent 52%),
+    linear-gradient(160deg var(--in-oklab), var(--surface), color-mix(in oklab, var(--bg-end) 30%, var(--surface)));
   box-shadow:
-    0 20px 50px rgba(24, 16, 10, 0.16),
-    inset 0 0 0 6px color-mix(in oklab, var(--surface) 88%, var(--border) 12%);
+    0 24px 56px rgba(24, 16, 10, 0.18),
+    inset 0 0 0 7px color-mix(in oklab, var(--surface) 88%, transparent),
+    inset 0 0 0 8px color-mix(in oklab, var(--border) 50%, transparent);
+}
+
+.envelope-card::before,
+.envelope-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in oklab, var(--ink) 16%, var(--border));
+  background: color-mix(in oklab, var(--bg-end) 46%, var(--surface));
+  pointer-events: none;
+}
+
+.envelope-card::before {
+  z-index: -1;
+  transform: rotate(-1.6deg) translate(-6px, 5px);
+}
+
+.envelope-card::after {
+  z-index: -2;
+  transform: rotate(1.4deg) translate(6px, 7px);
+  opacity: 0.7;
+}
+
+.envelope-botanical-accent {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 78px;
+  height: auto;
+  opacity: 0.22;
+  transform: rotate(18deg);
+  pointer-events: none;
 }
 
 .envelope-kicker {
@@ -1058,13 +1266,13 @@ textarea {
 .envelope-title {
   margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: 2.05rem;
   font-weight: 600;
   color: var(--ink);
 }
 
 .envelope-sub {
-  margin: 0 0 26px;
+  margin: 0 0 28px;
   font-size: 0.95rem;
   line-height: 1.5;
   color: var(--muted-ink);
@@ -1075,37 +1283,49 @@ textarea {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 18px 28px;
-  border-radius: 16px;
-  border: 1px dashed var(--border);
-  background: color-mix(in oklab, var(--bg-start) 65%, var(--surface));
+  padding: 18px 30px;
+  border-radius: 16px 14px 17px 15px;
+  border: 1px dashed color-mix(in oklab, var(--ink) 26%, var(--border));
+  background: radial-gradient(
+    circle at 50% 42%,
+    color-mix(in oklab, var(--vibe-wash-1) 55%, var(--surface)),
+    color-mix(in oklab, var(--bg-start) 72%, var(--surface))
+  );
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 6px 18px rgba(24, 16, 10, 0.08);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .break-seal-btn:hover {
   transform: translateY(-2px);
   border-color: var(--ribbon);
   border-style: solid;
+  box-shadow: 0 10px 24px rgba(24, 16, 10, 0.14);
 }
 
-/* Native <dialog> Modals */
+/* Native <dialog> Herbarium Folio Modals */
 dialog.atelier-dialog {
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--ink) 24%, var(--border));
+  border-radius: 16px 19px 15px 18px;
+  background:
+    radial-gradient(ellipse at 12% 8%, var(--vibe-wash-1), transparent 48%),
+    radial-gradient(ellipse at 90% 94%, var(--vibe-wash-2), transparent 48%),
+    linear-gradient(165deg var(--in-oklab), var(--surface), color-mix(in oklab, var(--bg-end) 28%, var(--surface)));
   color: var(--ink);
   width: min(560px, calc(100vw - 28px));
   max-height: calc(100dvh - 36px);
-  box-shadow: 0 24px 60px rgba(18, 12, 8, 0.28);
+  box-shadow:
+    0 28px 66px rgba(18, 12, 8, 0.32),
+    inset 0 0 0 6px color-mix(in oklab, var(--surface) 84%, transparent),
+    inset 0 0 0 7px color-mix(in oklab, var(--border) 46%, transparent);
 }
 
 dialog.atelier-dialog.floriography-dialog {
-  width: min(720px, calc(100vw - 28px));
+  width: min(740px, calc(100vw - 28px));
 }
 
 dialog.atelier-dialog:modal {
@@ -1113,14 +1333,14 @@ dialog.atelier-dialog:modal {
 }
 
 dialog.atelier-dialog::backdrop {
-  background: rgba(22, 16, 12, 0.52);
-  backdrop-filter: blur(4px);
+  background: rgba(22, 16, 12, 0.54);
+  backdrop-filter: blur(5px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
 .dialog-card {
-  padding: 22px 24px 24px;
+  padding: 24px 26px 26px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1131,13 +1351,15 @@ dialog.atelier-dialog::backdrop {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed color-mix(in oklab, var(--ink) 18%, var(--border));
 }
 
 .dialog-kicker {
   margin: 0 0 2px;
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ribbon);
 }
@@ -1145,23 +1367,24 @@ dialog.atelier-dialog::backdrop {
 .dialog-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.55rem;
+  font-size: 1.62rem;
   font-weight: 600;
 }
 
 .icon-btn {
-  border: 1px solid var(--border);
-  background: transparent;
-  border-radius: 999px;
-  width: 34px;
-  height: 34px;
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, var(--border));
+  background: color-mix(in oklab, var(--surface) 84%, transparent);
+  border-radius: 54% 46% 52% 48% / 48% 55% 45% 52%;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   cursor: pointer;
 }
 
 .icon-btn:hover {
-  border-color: var(--ink);
+  border-color: var(--ribbon);
+  color: var(--ribbon);
 }
 
 .gift-form {
@@ -1186,12 +1409,13 @@ dialog.atelier-dialog::backdrop {
 
 .field-label input,
 .field-label textarea {
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, var(--border));
+  border-radius: 10px 12px 11px 10px;
   padding: 9px 12px;
-  background: color-mix(in oklab, var(--bg-start) 40%, var(--surface));
+  background: color-mix(in oklab, var(--bg-start) 48%, var(--surface));
   color: var(--ink);
   resize: vertical;
+  box-shadow: inset 0 2px 5px rgba(24, 16, 10, 0.05);
 }
 
 .field-label input:focus,
@@ -1208,14 +1432,15 @@ dialog.atelier-dialog::backdrop {
 }
 
 .seal-fieldset {
-  border: 1px solid var(--border);
+  border: 1px dashed color-mix(in oklab, var(--ink) 22%, var(--border));
   border-radius: 12px;
   padding: 10px 12px 12px;
   margin: 0;
+  background: color-mix(in oklab, var(--bg-start) 28%, transparent);
 }
 
 .seal-fieldset legend {
-  padding: 0 6px;
+  padding: 0 8px;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--muted-ink);
@@ -1242,12 +1467,12 @@ dialog.atelier-dialog::backdrop {
 }
 
 .seal-option:hover {
-  background: color-mix(in oklab, var(--border) 22%, transparent);
+  background: color-mix(in oklab, var(--border) 25%, transparent);
 }
 
 .seal-option.is-active {
   border-color: var(--ribbon);
-  background: color-mix(in oklab, var(--ribbon) 10%, transparent);
+  background: color-mix(in oklab, var(--ribbon) 12%, var(--surface));
 }
 
 .dialog-actions {
@@ -1261,14 +1486,14 @@ dialog.atelier-dialog::backdrop {
 .ledger-tabs {
   display: flex;
   gap: 8px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed color-mix(in oklab, var(--ink) 18%, var(--border));
   padding-bottom: 10px;
 }
 
 .ledger-tab {
-  border: 1px solid var(--border);
-  background: transparent;
-  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--ink) 18%, var(--border));
+  background: color-mix(in oklab, var(--surface) 75%, transparent);
+  border-radius: 14px 11px 15px 12px;
   padding: 6px 14px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -1276,8 +1501,8 @@ dialog.atelier-dialog::backdrop {
 }
 
 .ledger-tab.is-active {
-  background: var(--ribbon);
-  border-color: var(--ribbon);
+  background: linear-gradient(155deg var(--in-oklab), var(--ribbon), var(--ribbon-shade));
+  border-color: var(--ribbon-shade);
   color: var(--ribbon-ink);
 }
 
@@ -1294,10 +1519,13 @@ dialog.atelier-dialog::backdrop {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--bg-start) 45%, var(--surface));
+  padding: 11px 13px;
+  border-radius: 12px 14px 11px 13px;
+  border: 1px solid color-mix(in oklab, var(--ink) 16%, var(--border));
+  background:
+    radial-gradient(circle at 12% 20%, var(--vibe-wash-1), transparent 55%),
+    linear-gradient(160deg var(--in-oklab), var(--surface), color-mix(in oklab, var(--bg-start) 55%, var(--surface)));
+  box-shadow: 0 4px 12px rgba(24, 16, 10, 0.06);
 }
 
 .ledger-art {
@@ -1309,9 +1537,9 @@ dialog.atelier-dialog::backdrop {
   position: absolute;
   bottom: -2px;
   right: -2px;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
+  width: 21px;
+  height: 21px;
+  border-radius: 54% 46% 52% 48% / 48% 55% 45% 52%;
   background: var(--ink);
   color: var(--surface);
   font-size: 0.7rem;
@@ -1369,6 +1597,9 @@ dialog.atelier-dialog::backdrop {
 @media (max-width: 680px) {
   .atelier-root::before {
     inset: 4px;
+  }
+  .corner-sprig {
+    opacity: 0.065;
   }
   .flower-key {
     width: calc((100% - 54px) / 10);

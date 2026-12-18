@@ -83,6 +83,8 @@ export function App() {
     root.style.setProperty('--muted-ink', activeTheme.mutedInk);
     root.style.setProperty('--border', activeTheme.border);
     root.style.setProperty('--vibe-aura', bouquetVibe.auraColor);
+    root.style.setProperty('--vibe-wash-1', bouquetVibe.washPrimary);
+    root.style.setProperty('--vibe-wash-2', bouquetVibe.washSecondary);
 
     const useVibeAccent = !activeTheme.isDark && name.length > 0;
     root.style.setProperty(
@@ -246,8 +248,46 @@ export function App() {
 
   return (
     <div className={`atelier-root ${activeTheme.isDark ? 'is-dark' : ''}`}>
-      {/* Subtle full-page cotton paper texture overlay */}
-      <div className="paper-grain-backdrop" aria-hidden="true" />
+      {/* Cold-press 300gsm watercolor paper grain + dynamic pigment washes */}
+      <div className="watercolor-washes" aria-hidden="true" />
+      <div className="paper-grain-backdrop" aria-hidden="true">
+        <svg className="cold-press-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="cold-press-tooth" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.72"
+                numOctaves="4"
+                seed="7"
+                stitchTiles="stitch"
+                result="noise"
+              />
+              <feColorMatrix
+                type="matrix"
+                values="0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.26  0 0 0 0.085 0"
+                in="noise"
+              />
+            </filter>
+          </defs>
+          <rect width="100%" height="100%" filter="url(#cold-press-tooth)" />
+        </svg>
+      </div>
+
+      {/* Subtle pressed-herbarium corner watermarks */}
+      <div className="atelier-corner-botanicals" aria-hidden="true">
+        <img
+          src="/botanical/eucalyptus.png"
+          alt=""
+          draggable={false}
+          className="corner-sprig corner-tl"
+        />
+        <img
+          src="/botanical/babysbreath.png"
+          alt=""
+          draggable={false}
+          className="corner-sprig corner-br"
+        />
+      </div>
 
       {/* Top Navigation & Controls */}
       <header className="atelier-topbar">
@@ -317,6 +357,13 @@ export function App() {
       {envelopeSealed ? (
         <main className="envelope-reveal-wrap">
           <section className="envelope-card" aria-label="Sealed floral gift">
+            <img
+              src="/botanical/babysbreath.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="envelope-botanical-accent"
+            />
             <p className="envelope-kicker">Botanical Post ✦ Hand-Wrapped</p>
             <h1 className="envelope-title">
               {giftTo ? `For ${giftTo}` : 'A Bouquet Was Arranged For You'}
