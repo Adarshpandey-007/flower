@@ -61,6 +61,7 @@ interface BouquetStageProps {
   vibe: BouquetVibe;
   isFinalized: boolean;
   breezeEnabled: boolean;
+  isRevealing?: boolean;
   selectedIndex: number | null;
   onSelectFlower?: (item: PlacedFlower) => void;
 }
@@ -372,7 +373,7 @@ export function computeBouquetLayout(name: string): PlacedFlower[] {
 
 export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
   (
-    { name, theme, seal, vibe, isFinalized, breezeEnabled, selectedIndex, onSelectFlower },
+    { name, theme, seal: _seal, vibe, isFinalized, breezeEnabled, isRevealing = false, selectedIndex, onSelectFlower },
     ref
   ) => {
     const placedFlowers = useMemo(() => computeBouquetLayout(name), [name]);
@@ -446,7 +447,7 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
             <button
               type="button"
               className={`stage-bloom-btn ${isSelected ? 'is-selected' : ''}`}
-              style={{ animationDelay: `${Math.min(orderIdx * 36, 260)}ms` }}
+              style={{ animationDelay: `${isRevealing ? item.index * 72 : Math.min(orderIdx * 36, 260)}ms` }}
               aria-label={`${item.spec.name} for letter ${item.letter}: ${item.spec.meaning}`}
               aria-pressed={isSelected}
               onClick={() => onSelectFlower?.(item)}
@@ -581,7 +582,7 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
                       alt=""
                       draggable={false}
                       className="stage-foliage-img"
-                      style={{ animationDelay: `${idx * 40}ms` }}
+                      style={{ animationDelay: `${idx * (isRevealing ? 60 : 40)}ms` }}
                     />
                   </div>
                 </div>
@@ -619,7 +620,7 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
                       alt=""
                       draggable={false}
                       className="stage-foliage-img"
-                      style={{ animationDelay: `${idx * 45}ms` }}
+                      style={{ animationDelay: `${idx * (isRevealing ? 65 : 45)}ms` }}
                     />
                   </div>
                 </div>
@@ -714,50 +715,42 @@ export const BouquetStage = forwardRef<HTMLDivElement, BouquetStageProps>(
           />
         </div>
 
-        {/* Layer 7: Finalized Parchment Scroll Name Banner */}
+        {/* Layer 7: Textured Watercolor Parchment Scroll Name Banner */}
         {isFinalized && hasFlowers && (
-          <svg viewBox="0 0 640 700" className="stage-svg-layer stage-front-svg" aria-hidden="true">
-            <g transform="translate(320, 634)">
-              <g className="name-banner-group">
-                <path
-                  d="M -182,-12 L -142,-12 L -142,26 L -182,26 L -168,7 Z"
-                  fill={theme.wrapFold}
-                  stroke={theme.ink}
-                  strokeOpacity="0.28"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M 182,-12 L 142,-12 L 142,26 L 182,26 L 168,7 Z"
-                  fill={theme.wrapFold}
-                  stroke={theme.ink}
-                  strokeOpacity="0.28"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M -154,-22 Q 0,-30 154,-22 L 154,22 Q 0,14 -154,22 Z"
-                  fill={theme.surface}
-                  stroke={theme.ink}
-                  strokeOpacity="0.35"
-                  strokeWidth="1.2"
-                  style={{ filter: 'drop-shadow(0 6px 14px rgba(24, 16, 10, 0.16))' }}
-                />
-                <circle cx="-132" cy="0" r="5" fill={seal.base} opacity="0.85" />
-                <circle cx="132" cy="0" r="5" fill={seal.base} opacity="0.85" />
-                <text
-                  x="0"
-                  y="7"
-                  textAnchor="middle"
-                  fill={theme.ink}
-                  fontFamily="'Cormorant Garamond', Georgia, serif"
-                  fontSize={cleanName.length > 12 ? '20' : '25'}
-                  fontWeight="600"
-                  letterSpacing={cleanName.length > 12 ? '3' : '5'}
-                >
-                  {cleanName}
-                </text>
-              </g>
-            </g>
-          </svg>
+          <div
+            className={`nameplate-banner ${cleanName.length > 12 ? 'is-long-name' : ''}`}
+            style={{
+              animationDelay: isRevealing ? '480ms' : undefined,
+            }}
+            aria-hidden="true"
+          >
+            <img
+              src="/botanical/nameplate-scroll.png"
+              alt=""
+              draggable={false}
+              className="nameplate-scroll-img"
+              style={{
+                filter: theme.isDark
+                  ? 'saturate(0.42) brightness(0.48) contrast(1.14) drop-shadow(0 6px 14px rgba(8, 6, 4, 0.44))'
+                  : `${theme.wrapFilter} drop-shadow(0 6px 14px rgba(24, 16, 10, 0.18))`,
+              }}
+            />
+            <span className="nameplate-banner-text" style={{ color: theme.ink }}>
+              <span
+                className="nameplate-dot"
+                style={{ color: theme.isDark ? theme.ribbon : vibe.ribbonColor }}
+              >
+                ✦
+              </span>
+              <span className="nameplate-name">{cleanName}</span>
+              <span
+                className="nameplate-dot"
+                style={{ color: theme.isDark ? theme.ribbon : vibe.ribbonColor }}
+              >
+                ✦
+              </span>
+            </span>
+          </div>
         )}
       </div>
     );

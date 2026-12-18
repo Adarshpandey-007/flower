@@ -5,6 +5,7 @@ import {
   computeFoliageLayout,
   computeWrapGeometry,
 } from '../components/BouquetStage';
+import { getWaxSealSpriteUrl } from '../components/WaxSeal';
 import { BouquetVibe } from './bouquetVibe';
 
 interface ExportOptions {
@@ -85,12 +86,18 @@ export async function exportBouquetPng({
   const wrap = computeWrapGeometry(placedFlowers.length);
   const activeFoliage = computeFoliageLayout(placedFlowers.length, wrap);
 
+  const sealSpriteUrl = getWaxSealSpriteUrl(seal.id);
   const uniqueSrcs = new Set<string>([
     '/botanical/wrap-cloud-back.png',
     '/botanical/wrap-apron-back-lip.png',
     '/botanical/wrap-tissue-collar.png',
     '/botanical/wrap-front-apron.png',
     '/botanical/ribbon-bow.png',
+    '/botanical/nameplate-scroll.png',
+    '/botanical/letter-corner-rose.png',
+    '/botanical/letter-corner-meadow.png',
+    '/botanical/letter-divider.png',
+    sealSpriteUrl,
     ...activeFoliage.map((f) => f.src),
     ...placedFlowers.map((b) => b.spriteSrc),
   ]);
@@ -305,27 +312,40 @@ export async function exportBouquetPng({
     ctx.restore();
   }
 
-  // Layer 7: Parchment Scroll Name Banner
+  // Layer 7: Textured Parchment Scroll Name Banner
   const accentColor = theme.isDark ? theme.ribbon : vibe.ribbonColor;
-  const bannerSvg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="700" viewBox="0 0 640 700">
-      <g transform="translate(320, 634)">
-        <path d="M -182,-12 L -142,-12 L -142,26 L -182,26 L -168,7 Z" fill="${theme.wrapFold}" stroke="${theme.ink}" stroke-opacity="0.28" stroke-width="1" />
-        <path d="M 182,-12 L 142,-12 L 142,26 L 182,26 L 168,7 Z" fill="${theme.wrapFold}" stroke="${theme.ink}" stroke-opacity="0.28" stroke-width="1" />
-        <path d="M -154,-22 Q 0,-30 154,-22 L 154,22 Q 0,14 -154,22 Z" fill="${theme.surface}" stroke="${theme.ink}" stroke-opacity="0.35" stroke-width="1.2" />
-        <circle cx="-132" cy="0" r="5" fill="${accentColor}" opacity="0.85" />
-        <circle cx="132" cy="0" r="5" fill="${accentColor}" opacity="0.85" />
-        <text x="0" y="7" text-anchor="middle" fill="${theme.ink}" font-family="'Cormorant Garamond', Georgia, serif" font-size="${cleanName.length > 12 ? '20' : '25'}" font-weight="600" letter-spacing="${cleanName.length > 12 ? '3' : '5'}">${cleanName}</text>
-      </g>
-    </svg>`;
+  const scrollImg = spriteMap.get('/botanical/nameplate-scroll.png');
+  if (scrollImg) {
+    const scrollW = 366;
+    const scrollH = scrollW * (scrollImg.height / scrollImg.width);
+    const scrollX = 320 - scrollW / 2;
+    const scrollY = 626 - scrollH / 2;
+    ctx.save();
+    ctx.filter = theme.isDark
+      ? 'saturate(0.42) brightness(0.48) contrast(1.14)'
+      : theme.wrapFilter;
+    ctx.shadowColor = 'rgba(24, 16, 10, 0.18)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 6;
+    ctx.drawImage(scrollImg, scrollX, scrollY, scrollW, scrollH);
+    ctx.restore();
 
-  const bannerBlob = new Blob([bannerSvg], { type: 'image/svg+xml;charset=utf-8' });
-  const bannerUrl = URL.createObjectURL(bannerBlob);
-  try {
-    const bannerImg = await loadImage(bannerUrl);
-    ctx.drawImage(bannerImg, 0, 0, 640, 700);
-  } finally {
-    URL.revokeObjectURL(bannerUrl);
+    const textY = scrollY + scrollH * 0.44 + 7;
+    const fontSize = cleanName.length > 12 ? 19 : 23;
+    ctx.save();
+    ctx.fillStyle = theme.ink;
+    ctx.font = `600 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+    ctx.textAlign = 'center';
+    const spacedName = cleanName.split('').join(' ');
+    ctx.fillText(spacedName, 320, textY);
+
+    ctx.fillStyle = accentColor;
+    ctx.font = '600 12px "Cormorant Garamond", Georgia, serif';
+    const nameWidth = ctx.measureText(spacedName).width;
+    const flourishOffset = Math.min(118, nameWidth / 2 + 18);
+    ctx.fillText('✦', 320 - flourishOffset, textY - 2);
+    ctx.fillText('✦', 320 + flourishOffset, textY - 2);
+    ctx.restore();
   }
 
   ctx.restore();
@@ -335,7 +355,7 @@ export async function exportBouquetPng({
     const cardX = 210;
     const cardY = 1405;
     const cardW = width - 420;
-    const cardH = 290;
+    const cardH = 304;
 
     ctx.save();
     ctx.shadowColor = 'rgba(20, 14, 10, 0.14)';
@@ -349,45 +369,71 @@ export async function exportBouquetPng({
     ctx.lineWidth = 2;
     ctx.strokeRect(cardX, cardY, cardW, cardH);
 
+    // Pressed floral corners on PNG enclosure card
+    const cornerRose = spriteMap.get('/botanical/letter-corner-rose.png');
+    if (cornerRose) {
+      ctx.save();
+      ctx.globalAlpha = 0.72;
+      ctx.translate(cardX + 16, cardY + 148);
+      ctx.scale(1, -1);
+      ctx.drawImage(cornerRose, 0, 0, 144, 144);
+      ctx.restore();
+    }
+    const cornerMeadow = spriteMap.get('/botanical/letter-corner-meadow.png');
+    if (cornerMeadow) {
+      ctx.save();
+      ctx.globalAlpha = 0.72;
+      ctx.drawImage(cornerMeadow, cardX + cardW - 156, cardY + cardH - 152, 148, 148);
+      ctx.restore();
+    }
+
     const sealX = cardX + cardW - 64;
-    const sealY = cardY + 60;
+    const sealY = cardY + 58;
+    const sealImg = spriteMap.get(sealSpriteUrl);
+    if (sealImg) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(24, 14, 10, 0.28)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 4;
+      ctx.drawImage(sealImg, sealX - 38, sealY - 38, 76, 76);
+      ctx.restore();
+    }
     ctx.save();
-    ctx.fillStyle = seal.base;
-    ctx.beginPath();
-    ctx.arc(sealX, sealY, 34, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = seal.emboss;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(sealX, sealY, 24, 0, Math.PI * 2);
-    ctx.stroke();
     ctx.fillStyle = seal.emboss;
     ctx.font = '600 28px "Cormorant Garamond", Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText(cleanName[0] ?? '❀', sealX, sealY + 10);
+    ctx.fillText(cleanName[0] ?? '❀', sealX, sealY + 9);
     ctx.restore();
 
-    ctx.textAlign = 'left';
+    ctx.textAlign = 'center';
     if (to) {
       ctx.fillStyle = theme.mutedInk;
       ctx.font = 'italic 600 28px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(`For ${to},`, cardX + 48, cardY + 64);
+      ctx.fillText(`Dearest ${to},`, cardX + cardW / 2, cardY + 58);
+    }
+
+    const dividerImg = spriteMap.get('/botanical/letter-divider.png');
+    if (dividerImg) {
+      ctx.save();
+      ctx.globalAlpha = 0.78;
+      ctx.drawImage(dividerImg, cardX + cardW / 2 - 110, cardY + 66, 220, 46);
+      ctx.restore();
     }
 
     const bodyText =
       message || 'Every bloom in this bouquet was chosen to spell your name.';
     ctx.fillStyle = theme.ink;
-    ctx.font = '500 34px "Caveat", Georgia, cursive';
-    const lines = wrapTextLines(ctx, bodyText, cardW - 150).slice(0, 3);
+    ctx.font = '500 32px "Caveat", Georgia, cursive';
+    const lines = wrapTextLines(ctx, bodyText, cardW - 220).slice(0, 3);
     lines.forEach((line, idx) => {
-      ctx.fillText(line, cardX + 48, cardY + 124 + idx * 44);
+      ctx.fillText(line, cardX + cardW / 2, cardY + 148 + idx * 42);
     });
 
     if (from) {
       ctx.fillStyle = theme.mutedInk;
-      ctx.font = 'italic 600 28px "Cormorant Garamond", Georgia, serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(`— ${from}`, cardX + cardW - 48, cardY + cardH - 34);
+      ctx.font = 'italic 600 26px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`— With affection, ${from}`, cardX + cardW / 2, cardY + cardH - 34);
     }
   }
 

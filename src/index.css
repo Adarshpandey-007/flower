@@ -628,6 +628,87 @@ textarea {
   z-index: 25;
 }
 
+/* Layer 7: Textured Watercolor Parchment Nameplate Scroll */
+.nameplate-banner {
+  position: absolute;
+  left: 50%;
+  top: 89.2%;
+  width: 57%;
+  z-index: 26;
+  transform: translate(-50%, -50%);
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.nameplate-scroll-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nameplate-banner-text {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  transform: translate(-50%, -50%);
+  width: 68%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqi;
+  font-family: var(--font-serif);
+  font-size: 9.2cqi;
+  font-weight: 700;
+  letter-spacing: 1.5cqi;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.nameplate-banner.is-long-name .nameplate-banner-text {
+  font-size: 7.4cqi;
+  letter-spacing: 0.7cqi;
+  gap: 1.8cqi;
+}
+
+.nameplate-dot {
+  font-size: 4.5cqi;
+  opacity: 0.86;
+  flex-shrink: 0;
+}
+
+/* Sculpted Wax Seal PNG Badge */
+.wax-seal-badge {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  user-select: none;
+  filter: drop-shadow(0 4px 8px rgba(22, 12, 8, 0.3));
+}
+
+.wax-seal-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.wax-seal-monogram {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  opacity: 0.94;
+  text-shadow:
+    0 1px 1px rgba(255, 250, 240, 0.25),
+    0 -1px 1px rgba(18, 8, 6, 0.55);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .stage-bloom-btn {
     animation: stemBloom 0.56s cubic-bezier(0.22, 1.24, 0.36, 1) both;
@@ -637,8 +718,8 @@ textarea {
     animation: foliageUnfurl 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .name-banner-group {
-    animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .nameplate-banner {
+    animation: nameplateUnfurl 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .bouquet-stage-box.has-breeze .breeze-sway-bloom {
@@ -736,6 +817,34 @@ textarea {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nameplateUnfurl {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 12px)) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) rotate(0deg) scale(0.8);
+  }
+  18% {
+    opacity: 0.72;
+  }
+  82% {
+    opacity: 0.58;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift, 16px), 170px, 0) rotate(var(--petal-rot, 24deg)) scale(0.95);
   }
 }
 
@@ -954,7 +1063,7 @@ textarea {
 
 .enclosure-card {
   position: relative;
-  padding: 26px 24px 20px;
+  padding: 28px 26px 22px;
   border-radius: 12px 15px 13px 14px;
   border: 1px solid color-mix(in oklab, var(--ink) 20%, var(--border));
   background:
@@ -965,6 +1074,45 @@ textarea {
     0 4px 10px rgba(24, 16, 10, 0.06),
     inset 0 0 0 6px color-mix(in oklab, var(--surface) 84%, transparent),
     inset 0 0 0 7px color-mix(in oklab, var(--border) 48%, transparent);
+}
+
+.letter-corner {
+  position: absolute;
+  width: 82px;
+  height: auto;
+  opacity: 0.68;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.letter-corner.corner-tl {
+  top: 7px;
+  left: 7px;
+  transform: scaleY(-1);
+}
+
+.letter-corner.corner-br {
+  bottom: 7px;
+  right: 7px;
+}
+
+.atelier-root.is-dark .letter-corner {
+  opacity: 0.56;
+  filter: brightness(0.9) contrast(1.06);
+}
+
+.letter-divider-img {
+  display: block;
+  width: min(195px, 68%);
+  height: auto;
+  margin: 4px auto 12px;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.atelier-root.is-dark .letter-divider-img {
+  opacity: 0.68;
+  filter: brightness(0.95);
 }
 
 /* Stacked cotton paper sheet underneath the enclosure card */
@@ -1006,42 +1154,60 @@ textarea {
   position: absolute;
   top: -18px;
   right: 18px;
-  z-index: 2;
+  z-index: 3;
 }
 
 .enclosure-body {
   position: relative;
+  z-index: 2;
   min-height: 78px;
-  padding-right: 40px;
+  padding: 8px 34px 4px;
+}
+
+.enclosure-card.is-gift-keepsake .enclosure-body {
+  text-align: center;
+  padding: 14px 26px 10px;
+}
+
+.enclosure-kicker {
+  margin: 0 0 6px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ribbon);
 }
 
 .enclosure-to {
-  margin: 0 0 8px;
-  padding-bottom: 5px;
-  border-bottom: 1px dashed color-mix(in oklab, var(--border) 75%, transparent);
+  margin: 0 0 6px;
+  padding-bottom: 4px;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   color: var(--muted-ink);
 }
 
 .enclosure-msg {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: 1.54rem;
-  line-height: 1.25;
+  font-size: 1.56rem;
+  line-height: 1.28;
   color: var(--ink);
 }
 
 .enclosure-from {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
   font-size: 1.04rem;
   text-align: right;
   color: var(--muted-ink);
+}
+
+.enclosure-card.is-gift-keepsake .enclosure-from {
+  text-align: center;
 }
 
 .enclosure-empty {
@@ -1053,6 +1219,7 @@ textarea {
 
 .enclosure-edit-btn {
   position: relative;
+  z-index: 2;
   margin-top: 14px;
   display: inline-flex;
   align-items: center;
@@ -1205,10 +1372,10 @@ textarea {
 
 .envelope-card {
   position: relative;
-  max-width: 470px;
+  max-width: 500px;
   width: 100%;
   text-align: center;
-  padding: 40px 30px 34px;
+  padding: 84px 34px 36px;
   border-radius: 16px 18px 15px 17px;
   border: 1px solid color-mix(in oklab, var(--ink) 22%, var(--border));
   background:
@@ -1219,6 +1386,50 @@ textarea {
     0 24px 56px rgba(24, 16, 10, 0.18),
     inset 0 0 0 7px color-mix(in oklab, var(--surface) 88%, transparent),
     inset 0 0 0 8px color-mix(in oklab, var(--border) 50%, transparent);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+}
+
+.envelope-card.is-unwrapping {
+  opacity: 0;
+  transform: translateY(-22px) scale(0.95);
+}
+
+.envelope-flap-lines {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: calc(100% - 16px);
+  height: 74px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.envelope-flap-fill {
+  fill: color-mix(in oklab, var(--bg-end) 24%, transparent);
+}
+
+.envelope-flap-crease {
+  fill: none;
+  stroke: color-mix(in oklab, var(--ink) 16%, var(--border));
+  stroke-width: 0.45;
+  stroke-dasharray: 1.4 1.2;
+}
+
+.envelope-card .letter-corner {
+  width: 96px;
+}
+
+.envelope-kicker,
+.envelope-title,
+.envelope-sub,
+.envelope-divider,
+.break-seal-btn {
+  position: relative;
+  z-index: 2;
+}
+
+.envelope-divider {
+  margin: 4px auto 16px;
 }
 
 .envelope-card::before,
@@ -1243,17 +1454,6 @@ textarea {
   opacity: 0.7;
 }
 
-.envelope-botanical-accent {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  width: 78px;
-  height: auto;
-  opacity: 0.22;
-  transform: rotate(18deg);
-  pointer-events: none;
-}
-
 .envelope-kicker {
   margin: 0 0 8px;
   font-size: 0.76rem;
@@ -1264,15 +1464,17 @@ textarea {
 }
 
 .envelope-title {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   font-family: var(--font-serif);
-  font-size: 2.05rem;
+  font-size: 2rem;
   font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
   color: var(--ink);
 }
 
 .envelope-sub {
-  margin: 0 0 28px;
+  margin: 0 0 26px;
   font-size: 0.95rem;
   line-height: 1.5;
   color: var(--muted-ink);
@@ -1294,16 +1496,185 @@ textarea {
   font-family: var(--font-serif);
   font-size: 1.18rem;
   font-weight: 600;
+  color: var(--ink);
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(24, 16, 10, 0.08);
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.break-seal-btn:hover {
+.break-seal-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   border-color: var(--ribbon);
   border-style: solid;
   box-shadow: 0 10px 24px rgba(24, 16, 10, 0.14);
+}
+
+/* Dedicated Recipient Keepsake Gift View */
+.brand-gift-tag {
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.05em;
+  color: var(--ribbon);
+}
+
+.gift-keepsake-main {
+  position: relative;
+  padding-top: 6px;
+}
+
+.gift-petal-shower {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.drift-petal {
+  position: absolute;
+  top: 24px;
+  width: 14px;
+  height: 10px;
+  border-radius: 75% 25% 70% 30% / 65% 35% 65% 35%;
+  opacity: 0;
+  filter: drop-shadow(0 2px 3px rgba(28, 16, 10, 0.15));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drift-petal {
+    animation: petalDrift 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .gift-keepsake-main .gift-keepsake-banner-intro,
+  .gift-keepsake-main .gift-keepsake-sidebar {
+    animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.gift-keepsake-banner-intro {
+  margin-bottom: 4px;
+}
+
+.gift-intro-kicker {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 16px 12px 15px 11px;
+  border: 1px solid color-mix(in oklab, var(--ribbon) 36%, var(--border));
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ribbon);
+}
+
+.gift-tap-hint {
+  margin: 6px 0 0;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface) 68%, transparent);
+  border: 1px dashed color-mix(in oklab, var(--border) 75%, transparent);
+  font-size: 0.8rem;
+  color: var(--muted-ink);
+  text-align: center;
+}
+
+.gift-blooms-strip {
+  padding: 13px 15px 14px;
+  border-radius: 14px 12px 15px 13px;
+  border: 1px solid color-mix(in oklab, var(--ink) 18%, var(--border));
+  background:
+    radial-gradient(circle at 88% 12%, var(--vibe-wash-1), transparent 62%),
+    linear-gradient(165deg var(--in-oklab), color-mix(in oklab, var(--surface) 90%, transparent), color-mix(in oklab, var(--bg-end) 24%, var(--surface)));
+  box-shadow: 0 8px 20px rgba(24, 16, 10, 0.08);
+}
+
+.gift-blooms-heading {
+  margin: 0 0 9px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted-ink);
+}
+
+.gift-bloom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.gift-bloom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 12px 10px 13px 11px;
+  border: 1px solid color-mix(in oklab, var(--ink) 18%, var(--border));
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gift-bloom-chip:hover,
+.gift-bloom-chip.is-active {
+  border-color: var(--ribbon);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(24, 16, 10, 0.1);
+}
+
+.gift-bloom-chip.is-active {
+  background: radial-gradient(
+    ellipse at 30% 40%,
+    color-mix(in oklab, var(--ribbon) 14%, var(--surface)),
+    var(--surface)
+  );
+}
+
+.gift-bloom-chip-img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.gift-bloom-chip-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.gift-bloom-chip-text strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.gift-bloom-chip-text em {
+  font-style: normal;
+  font-size: 0.69rem;
+  color: var(--muted-ink);
+}
+
+.gift-compose-link {
+  align-self: center;
+  margin-top: 2px;
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  color: var(--muted-ink);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.gift-compose-link:hover {
+  color: var(--ribbon);
 }
 
 /* Native <dialog> Herbarium Folio Modals */
